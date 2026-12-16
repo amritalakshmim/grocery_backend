@@ -143,5 +143,5 @@ MEDIA_ROOT = BASE_DIR / 'media'
 
 CORS_ALLOW_HEADERS = (
     *default_headers,
-    'x-cart-token'
+    'x-cart-token',
 )

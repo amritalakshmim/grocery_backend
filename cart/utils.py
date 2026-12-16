@@ -1,6 +1,8 @@
 import secrets
 import hashlib
 
+from django.utils import timezone
+
 from .models import Cart
 
 def generate_cart_token():
@@ -19,3 +21,15 @@ def create_guest_cart():
     )
     
     return cart, token
+
+def get_cart_with_items(cart_id):
+
+    return Cart.objects.prefetch_related(
+        "items__product"
+    ).get(pk=cart_id)
+
+def touch_cart(cart):
+
+    Cart.objects.filter(pk=cart.pk).update(
+        updated_at=timezone.now()
+    )
